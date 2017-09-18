@@ -8,7 +8,7 @@ In this sample, the footer of the WebHelp Responsive output is modified by addin
 
 Suppose you want to customize the WebHelp Responsive main page by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). This information is specified in the bookmap:
 ```
-<bookrights>            
+<bookrights>
   <copyrfirst>
     <year>2002</year>
   </copyrfirst>
@@ -16,7 +16,7 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
     <year>2017</year>
   </copyrlast>
   <bookowner>
-    <organization>SyncRO Soft SRL</organization>                
+    <organization>SyncRO Soft SRL</organization>
   </bookowner>
 </bookrights>
 ```
@@ -28,25 +28,25 @@ The XSLT stylesheet that generates the main page is located in: `com.oxygenxml.w
   <whc:include_html href="${webhelp.fragment.footer}"/>
 </div>
 ```
-For our use case, we'll use the `com.oxygenxml.webhelp.xsl.createMainPage` extension point. This extension point allows you to specify a customization XSLT stylesheet that will override the default processing. 
+For our use case, we'll use the `com.oxygenxml.webhelp.xsl.createMainPage` extension point. This extension point allows you to specify a customization XSLT stylesheet that will override the default processing.
 To implement our use case, the extension XSLT stylesheet will add a template for overriding the processing of the placeholder for the footer section.
 ```
 <xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template">
   <!-- Apply the default processing -->
   <xsl:next-match/>
-    
+
   <!-- Add a div containing the copyright information -->
-  <div class="copyright_info">        
+  <div class="copyright_info">
       <xsl:choose>
           <!-- Adds the start-end years if they are defined -->
-          <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and 
+          <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and
                               exists($toc/*:topicmeta/*:bookrights/*:copyrlast)">
               <span class="copyright_years">
                  &#xa9;<xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/>
                        -<xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/>
               </span>
           </xsl:when>
-            
+
           <!-- Adds only the first year if last is not defined. -->
           <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)">
               <span class="copyright_years">
@@ -54,10 +54,10 @@ To implement our use case, the extension XSLT stylesheet will add a template for
               </span>
           </xsl:when>
       </xsl:choose>
-        
+
       <xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)">
           <span class="organization">
-              <xsl:text> </xsl:text><xsl:value-of 
+              <xsl:text> </xsl:text><xsl:value-of
                    select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/>
               <xsl:text>. All rights reserved.</xsl:text>
           </span>
@@ -73,28 +73,29 @@ To modify the footer for all page types of the WebHelp Responsive output(search,
 
 ## Use-Case 2: WebHelp XSLT-Parameter extension point to control if generation time is displayed in the output
 
-Another possible customization for the main page is to add the generation time in its footer. You can use an XSLT-Parameter extension point to control if this customization is active or not. 
+Another possible customization for the main page is to add the generation time in its footer. In this case, we'll use an XSLT-Parameter extension point to control if this customization is active or not.
 ![Adding generation date](https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization-gen-date.png)
 
-To add this functionality we'll change the extension plugin by:
-* In the XSLT customization stylesheet declare the `webhelp.footer.add.generation.time` parameter and modify the template by adding the next XSLT code at the end.
+To add this functionality we change the extension plugin by:
+* In the XSLT customization stylesheet declare the `webhelp.footer.add.generation.time` parameter and modify the template by adding the next XSLT code at the end. See [link]( https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/customFooter.xsl)
+```
+<xsl:param name="webhelp.footer.add.generation.time" select="'no'"/>
+...
+<xsl:if test="$webhelp.footer.add.generation.time = 'yes'">
+  <div class="generation_time">
+      Generation date:
+      <xsl:value-of select="format-dateTime(current-dateTime(), '[h1]:[m01] [P] on [M01]/[D01]/[Y0001].')"/>
+  </div>
+</xsl:if>
+```
 
-* Edit the plugin.xml file to specify the `com.oxygenxml.webhelp.xsl.dita2webhelp.param`, com.oxygenxml.webhelp.xsl.createMainPage.param, com.oxygenxml.webhelp.xsl.createSearchPage.param, com.oxygenxml.webhelp.xsl.createIndextermsPage.param extension points and a custom parameter file by adding the following line:
+* Edit the `plugin.xml` file to specify the `com.oxygenxml.webhelp.xsl.dita2webhelp.param`, `com.oxygenxml.webhelp.xsl.createMainPage.param`, `com.oxygenxml.webhelp.xsl.createSearchPage.param`, `com.oxygenxml.webhelp.xsl.createIndextermsPage.param` extension points. These extension points will contribute the 'webhelp.footer.add.generation.time' parameter to the XSLT stylesheets that generate the main page, search page, index terms page and topics pages.
 
 * Create a custom parameter file (for example, params.xml). It should look like this:
 ```
 <dummy>
-    <param name="webhelp.footer.add.generation.time" 
+    <param name="webhelp.footer.add.generation.time"
         expression="${webhelp.footer.add.generation.time}"
-        if="webhelp.footer.add.generation.time"/>    
+        if="webhelp.footer.add.generation.time"/>
 </dummy>
 ```
-
-In this case, you can use the next extension points:
-To add this functionality we'll use the next XSLT-Parameter extension points: 
-*  - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.dita2webhelp` extension point.
-* `com.oxygenxml.webhelp.xsl.createMainPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createMainPage` extension point.
-* `com.oxygenxml.webhelp.xsl.createSearchPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createSearchPage` extension point.
-* `com.oxygenxml.webhelp.xsl.createIndextermsPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createIndexTermsPage` extension point.
-
-

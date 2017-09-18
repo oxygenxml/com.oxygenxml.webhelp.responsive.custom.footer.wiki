@@ -63,3 +63,12 @@ To implement our use case, the extension XSLT stylesheet will add a template for
   </div>
 </xsl:template>
 ```
+To modify the footer for all page types of the WebHelp Responsive output(search, indexterms, topic, and main page) we'll use the above customization for the following extension points:
+* **com.oxygenxml.webhelp.xsl.dita2webhelp** - extension point to override the XSLT stylesheet (dita2webhelp.xsl) that produces an HTML file for each DITA topic.
+* **com.oxygenxml.webhelp.xsl.createMainPage* - extension point to override the XSLT stylesheet (createMainPage.xsl) that produces the WebHelp Responsive main HTML page (index.html).
+* **com.oxygenxml.webhelp.xsl.createSearchPage* - extension point to override the XSLT stylesheet (createSearchPage.xsl) that produces the WebHelp Responsive search HTML page (search.html).
+* **com.oxygenxml.webhelp.xsl.createIndexTermsPage* - extension point to override the XSLT stylesheet (createIndextermsPage.xsl) that produces the WebHelp Responsive index terms HTML page (indexterms.html).
+
+## Use-Case 2: WebHelp XSLT-Parameter extension point to control if generation time is displayed in the output
+
+Another possible customization for the main page is to add the generation time in its footer. You can use an XSLT-Parameter extension point to control if this customization is active or not. In this case, you can use the com.oxygenxml.webhelp.xsl.createMainPage.param extension point. 

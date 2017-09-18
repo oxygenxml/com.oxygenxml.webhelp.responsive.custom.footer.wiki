@@ -20,3 +20,11 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
   </bookowner>
 </bookrights>
 ```
+The XSLT stylesheet that generates the main page is located in: `com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
+```
+<div class=" footer-container text-center ">
+  <whc:include_html href="${webhelp.fragment.footer}"/>
+</div>
+```
+For our use case, we'll use the com.oxygenxml.webhelp.xsl.createMainPage extension point. This extension point allows you to specify a customization stylesheet that will override the template described above.
+The extension stylesheet will add a template for overriding the processing of the placeholder for the footer section.

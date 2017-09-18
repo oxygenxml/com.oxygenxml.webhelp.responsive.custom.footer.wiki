@@ -1,28 +1,22 @@
 Sample WebHelp Responsive Customization plugin showing how you can use the [WebHelp Responsive XSLT-Import extension points](https://www.oxygenxml.com/doc/ug-editor/topics/whr-override-xslt-dita-xslt-import.html) to customize the main page.
 
 In this sample, the footer of the WebHelp Responsive output is modified by adding copyright information extracted from the DITA bookmap or by adding the output generation time.
-![Custom footer](https://github.com/radu-pisoi/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/doc/img/WH-XSLT-customization.png)
 
-The first use-case uses an XSLT-Import extension point while the second uses an XSLT-Parameter extension point.
+![Custom footer](https://github.com/radu-pisoi/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization.png)
 
+## Use Case 1: WebHelp XSLT-Import extension point to add copyright information extracted from DITA bookmap
 
-
-To use this WebHelp Responsive customization plugin, use one of the following methods:
-
-* **From the Oxygen interface** - Follow these steps:
-1. Download the ZIP archive associated with this project by using the ``Clone or download`` button.
-2. To install the plugin and transform it, follow the procedure found here: https://www.oxygenxml.com/doc/ug-editor/topics/dita-ot-install-plugin.html
-
-* **From a command line** - Follow these steps:
-1. Download **DITA-OT 2.5**
-2. Download the ZIP archive associated with this project by using the ``Clone or download`` button.
-3. Install the plugin by running the command ``dita-ot-dir/bin/dita --install=plug-in-zip``. See more details in the [Installing plug-ins](http://www.dita-ot.org/2.5/dev_ref/plugins-installing.html) topic from the DITA-OT documentation.
-4. Invoke the WebHelp Responsive transformation as in the following example:
-TODO: Review the command
+Suppose you want to customize the WebHelp Responsive main page by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). This information is specified in the bookmap:
 ```
-    dita.bat -i file:/D:/workspace/userguide-private/DITA/UserManual.ditamap -f oxy-ug-pdf -output=D:/workspace/userguide-private/DITA/out-pdf --filter=D:/workspace/userguide-private/DITA/author.ditaval -Doxy-ug-distribution=author
+<bookrights>            
+  <copyrfirst>
+    <year>2002</year>
+  </copyrfirst>
+  <copyrlast>
+    <year>2017</year>
+  </copyrlast>
+  <bookowner>
+    <organization>SyncRO Soft SRL</organization>                
+  </bookowner>
+</bookrights>
 ```
-
-This sample is compatible with WebHelp Responsive 19.1. It was tested with DITA-OT 2.5.2.
-
-This project is licensed under the Apache License 2.0. For details, see the [LICENSE](https://github.com/radu-pisoi/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/LICENSE) file at the top of this repository.

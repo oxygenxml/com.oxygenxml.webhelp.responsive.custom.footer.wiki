@@ -28,8 +28,7 @@ The XSLT stylesheet that generates the main page is located in: `com.oxygenxml.w
   <whc:include_html href="${webhelp.fragment.footer}"/>
 </div>
 ```
-For our use case, we'll use the `com.oxygenxml.webhelp.xsl.createMainPage` extension point. This extension point allows you to specify a customization XSLT stylesheet that will override the default processing.
-To implement our use case, the extension XSLT stylesheet will add a template for overriding the processing of the placeholder for the footer section.
+For our use case, we'll use the `com.oxygenxml.webhelp.xsl.createMainPage` extension point that allows us to specify an extension XSLT stylesheet. For our use case, the extension XSLT stylesheet will add a template for overriding the processing of the placeholder associated with the footer section.
 ```
 <xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template">
   <!-- Apply the default processing -->

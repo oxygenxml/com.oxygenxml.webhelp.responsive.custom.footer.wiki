@@ -20,6 +20,8 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
   </bookowner>
 </bookrights>
 ```
+![Adding copyright information](https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization-copyright-info.png)
+
 The XSLT stylesheet that generates the main page is located in: `com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
 ```
 <div class=" footer-container text-center ">
@@ -71,4 +73,12 @@ To modify the footer for all page types of the WebHelp Responsive output(search,
 
 ## Use-Case 2: WebHelp XSLT-Parameter extension point to control if generation time is displayed in the output
 
-Another possible customization for the main page is to add the generation time in its footer. You can use an XSLT-Parameter extension point to control if this customization is active or not. In this case, you can use the com.oxygenxml.webhelp.xsl.createMainPage.param extension point. 
+Another possible customization for the main page is to add the generation time in its footer. You can use an XSLT-Parameter extension point to control if this customization is active or not. In this case, you can use the next extension points:
+To add this functionality we'll use the next XSLT-Parameter extension points: 
+* `com.oxygenxml.webhelp.xsl.dita2webhelp.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.dita2webhelp` extension point.
+* `com.oxygenxml.webhelp.xsl.createMainPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createMainPage` extension point.
+* `com.oxygenxml.webhelp.xsl.createSearchPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createSearchPage` extension point.
+* `com.oxygenxml.webhelp.xsl.createIndextermsPage.param` - to pass parameters to the stylesheet specified using the `com.oxygenxml.webhelp.xsl.createIndexTermsPage` extension point.
+
+![Adding generation date](https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization-gen-date.png)
+

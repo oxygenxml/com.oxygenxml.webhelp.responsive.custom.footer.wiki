@@ -2,7 +2,7 @@ Sample WebHelp Responsive Customization plugin that shows how you can use the [W
 
 In this sample, the footer of the WebHelp Responsive output is modified by adding copyright information extracted from the DITA bookmap or by adding the output generation time.
 
-![Custom footer](https://github.com/radu-pisoi/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization.png)
+![Custom footer](https://github.com/radu-pisoi/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/gh-pages/jekyll/img/WH-XSLT-customization.png)
 
 ## Use Case 1: WebHelp XSLT-Import extension point to add copyright information extracted from DITA bookmap
 
@@ -20,7 +20,7 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
   </bookowner>
 </bookrights>
 ```
-![Adding copyright information](https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/doc/img/WH-XSLT-customization-copyright-info.png)
+![Adding copyright information](https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer/blob/master/resources/gh-pages/jekyll/img/WH-XSLT-customization-copyright-info.png)
 
 The XSLT stylesheet that generates the main page is located in: `com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
 ```
